@@ -1,0 +1,26 @@
+name: Proxy Bot
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # har 6 ghante
+  workflow_dispatch:  # manual trigger bhi
+
+jobs:
+  run-proxy-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Run proxy bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python proxy_bot.py
