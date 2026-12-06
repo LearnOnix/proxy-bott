@@ -2,7 +2,7 @@ name: Proxy Bot
 
 on:
   schedule:
-    - cron: '*/30 * * * *'  # har 30 min
+    - cron: '0 * * * *'  # har 1 ghante
   workflow_dispatch:
 
 jobs:
