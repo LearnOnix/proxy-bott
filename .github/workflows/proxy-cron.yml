@@ -2,8 +2,8 @@ name: Proxy Bot
 
 on:
   schedule:
-    - cron: '0 */6 * * *'  # har 6 ghante
-  workflow_dispatch:  # manual trigger bhi
+    - cron: '*/30 * * * *'  # har 30 min
+  workflow_dispatch:
 
 jobs:
   run-proxy-bot:
